@@ -1,18 +1,5 @@
 open Tyxml.Html
 
-let css =
-  {|:root { color-scheme: light dark; --up: rgb(51, 221, 68);--down: rgb(225, 35, 35) }
-body { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif }
-h1 { font-size: 1.25rem }
-ul { padding: 0; list-style: none }
-li { padding: 1rem 0; border-top: 1px solid }
-a { color: inherit; font-weight: bold }
-p { margin: 0; overflow-wrap: anywhere }
-.semibold { font-weight: 600 }
-.bars { font-family: monospace; letter-spacing: -.1em }
-.up { color: var(--up) }
-.down { color: var(--down) }|}
-
 let up_emj = "✅"
 let down_emj = "☹️"
 
@@ -76,6 +63,6 @@ let render ~now ~refresh sites =
          meta
            ~a:[ a_http_equiv "refresh"; a_content (string_of_int refresh) ]
            ();
-         style [ txt css ];
+         style [ txt [%blob "style.css"] ];
        ])
     (body [ h1 [ txt heading ]; ul (List.map (site ~now) sites) ])

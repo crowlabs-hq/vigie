@@ -10,6 +10,7 @@ depends: [
   "dune" {>= "3.0"}
   "solo5"
   "ocaml-solo5"
+  "ppx_blob"
   "vifu"
   "mhttp-client"
   "mnet"

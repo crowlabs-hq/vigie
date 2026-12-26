@@ -5,3 +5,4 @@ preview/
 .DS_Store
 _opam/
 .vscode/
+local/
