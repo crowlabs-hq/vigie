@@ -64,6 +64,23 @@ let heading sites =
       small [ txt " sites up" ];
     ]
 
+let signature =
+  footer
+    ~a:[ a_class [ "signature" ] ]
+    [
+      txt "This website is implemented as an ";
+      a
+        ~a:
+          [
+            a_href "https://ocaml.org/tools/unikernel-target"; a_target "_blank";
+          ]
+        [ txt "OCaml unikernel" ];
+      txt " - ";
+      a
+        ~a:[ a_href "https://github.com/khalidbelk"; a_target "_blank" ]
+        [ b [ txt "@khalidbelk" ]; txt ", 2026" ];
+    ]
+
 let render ~now ~refresh sites =
   html
     ~a:[ a_lang "en" ]
@@ -83,4 +100,4 @@ let render ~now ~refresh sites =
            ();
          style [ txt [%blob "style.css"] ];
        ])
-    (body [ heading sites; ul (List.map (site ~now) sites) ])
+    (body [ heading sites; ul (List.map (site ~now) sites); signature ])
