@@ -1,9 +1,12 @@
 # vigie
 
-**vigie** is a unikernel that monitors websites and serves a webpage showing their status.
-It's a **Solo5** unikernel (no MirageOS), built with mkernel, mnet, mhttp and vifu.
+**vigie** is a unikernel that monitors websites and serves a minimalist webpage showing their status. It's a **Solo5** unikernel (no MirageOS), built with mkernel, mnet, mhttp and vifu.
 
-A website is considered up if it answers with a 2xx status, after redirects.
+<p align="center">
+  <img src="assets/vigie-screenshot.png" alt="The vigie page, with two websites up and one down" width="600">
+</p>
+
+A website is considered up if it answers with a **2xx** status, after redirects.
 
 ## Build
 

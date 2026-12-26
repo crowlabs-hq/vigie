@@ -2,3 +2,5 @@ _build/
 vendors/
 *.hvt
 preview/
+.DS_Store
+_opam/
