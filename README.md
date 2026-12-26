@@ -13,6 +13,13 @@ A website is considered up if it answers with a **2xx** status, after redirects.
 
 ## Build
 
+Clone this repository:
+
+```sh
+git clone https://github.com/crowlabs-hq/vigie
+cd vigie
+```
+
 Create the opam switch with **OCaml 5.4.0** and build the **.hvt**:
 ```sh
 opam switch create . 5.4.0 --no-install
@@ -20,9 +27,6 @@ eval $(opam env)
 opam install . --deps-only
 make vigie.hvt
 ```
-
-> `make vigie.hvt` downloads the sources that must be compiled for Solo5 into
-`vendors/`.
 
 ## Run
 
