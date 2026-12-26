@@ -1,5 +1,6 @@
 open Tyxml.Html
 
+let app_title = "vigie"
 let up_emj = "✅"
 let down_emj = "☹️"
 
@@ -20,7 +21,7 @@ let state ~now history =
         | Down reason ->
             ( [ a_class [ "down" ] ],
               [
-                txt (Printf.sprintf "%s %s" down_emj "Down | ");
+                txt (down_emj ^ " Down | ");
                 span ~a:[ a_class [ "semibold" ] ] [ txt reason ];
               ] )
       in
@@ -44,13 +45,30 @@ let site ~now ((target : Target.t), history) =
 let is_up (_, history) =
   Option.fold ~none:false ~some:Check.is_up (History.last history)
 
+type count = { total : int; up : int }
+
+let counts sites =
+  { total = List.length sites; up = List.length (List.filter is_up sites) }
+
+let heading sites =
+  let { total; up } = counts sites in
+  let count_text = Printf.sprintf "%d/%d" up total in
+  let count_class =
+    if 2 * up > total then "up" else if 2 * up = total then "medium" else "down"
+  in
+  h1
+    [
+      txt app_title;
+      small [ txt " | " ];
+      span ~a:[ a_class [ count_class ] ] [ txt count_text ];
+      small [ txt " sites up" ];
+    ]
+
 let render ~now ~refresh sites =
-  let up = List.length (List.filter is_up sites) in
-  let heading = Printf.sprintf "vigie - %d/%d up" up (List.length sites) in
   html
     ~a:[ a_lang "en" ]
     (head
-       (title (txt heading))
+       (title (txt app_title))
        [
          meta ~a:[ a_charset "utf-8" ] ();
          meta
@@ -65,4 +83,4 @@ let render ~now ~refresh sites =
            ();
          style [ txt [%blob "style.css"] ];
        ])
-    (body [ h1 [ txt heading ]; ul (List.map (site ~now) sites) ])
+    (body [ heading sites; ul (List.map (site ~now) sites) ])
