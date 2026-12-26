@@ -26,18 +26,23 @@ let state ~now history =
       let details = Printf.sprintf "%.2f %% - %s" uptime (age ~now check.at) in
       let attributes, status =
         match check.outcome with
-        | Up -> ([], [ txt (Printf.sprintf "%s Up - %d ms" up_emj check.latency_ms) ])
+        | Up ->
+            ( [],
+              [ txt (Printf.sprintf "%s Up - %d ms" up_emj check.latency_ms) ]
+            )
         | Down reason ->
             ( [ a_class [ "down" ] ],
-              [ txt (Printf.sprintf "%s %s" down_emj "Down | ");
-                span ~a:[ a_class [ "semibold" ] ] [ txt reason ] ] )
+              [
+                txt (Printf.sprintf "%s %s" down_emj "Down | ");
+                span ~a:[ a_class [ "semibold" ] ] [ txt reason ];
+              ] )
       in
       p [ span ~a:attributes status; txt (" - " ^ details) ]
   | _ -> p [ txt "Waiting for the first check" ]
 
 let bar check =
-  let color_class = if Check.is_up check then "up" else "down"
-  in (span ~a:[ a_class [ color_class ] ] [ txt "▮" ])
+  let color_class = if Check.is_up check then "up" else "down" in
+  span ~a:[ a_class [ color_class ] ] [ txt "▮" ]
 
 let site ~now ((target : Target.t), history) =
   li

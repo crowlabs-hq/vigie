@@ -29,4 +29,5 @@ depends: [
   "tyxml"
   "uri"
   "x509"
+  "ocamlformat" {with-dev-setup & = "0.30.0"}
 ]

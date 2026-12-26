@@ -19,8 +19,7 @@ let with_timeout seconds fn =
   Miou.await_first [ Miou.async timer; Miou.async fn ]
 
 let request t (target : Target.t) () =
-  Mhttp_client.request
-    ~config:(`HTTP_1_1 H1.Config.default)
+  Mhttp_client.request ~config:(`HTTP_1_1 H1.Config.default)
     ~authenticator:t.authenticator
     ~headers:[ ("user-agent", "vigie") ]
     ~max_redirect:10 ~happy_eyeballs:t.happy_eyeballs

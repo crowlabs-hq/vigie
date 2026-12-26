@@ -14,12 +14,12 @@ let ptime_jsont =
 
 let jsont =
   let make at latency_ms error =
-    let outcome =
-      match error with None -> Up | Some reason -> Down reason
-    in
+    let outcome = match error with None -> Up | Some reason -> Down reason in
     { at; latency_ms; outcome }
   in
-  let error t = match t.outcome with Up -> None | Down reason -> Some reason in
+  let error t =
+    match t.outcome with Up -> None | Down reason -> Some reason
+  in
   Jsont.Object.map make
   |> Jsont.Object.mem "at" ptime_jsont ~enc:(fun t -> t.at)
   |> Jsont.Object.mem "latency_ms" Jsont.int ~enc:(fun t -> t.latency_ms)

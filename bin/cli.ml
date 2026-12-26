@@ -9,7 +9,9 @@ type t = {
 
 let targets =
   let target = Arg.conv (Vigie.Target.of_string, Vigie.Target.pp) in
-  let doc = "Website to monitor. This option can be reused for multiple websites." in
+  let doc =
+    "Website to monitor. This option can be reused for multiple websites."
+  in
   Arg.(
     non_empty & opt_all target [] & info [ "s"; "site" ] ~doc ~docv:"NAME=URL")
 
