@@ -1,5 +1,8 @@
 # vigie
 
+> [!NOTE]
+> This is an experimental project. Feedback and bug reports are welcome!
+
 **vigie** is a unikernel that monitors websites and serves a minimalist webpage showing their status. It's a **Solo5** unikernel (no MirageOS), built with mkernel, mnet, mhttp and vifu.
 
 <p align="center">
