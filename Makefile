@@ -16,4 +16,4 @@ clean:
 	dune clean
 	rm -f vigie.hvt
 
-.PHONY: vigie.hvt clean
+.PHONY: vigie.hvt vendors clean
