@@ -1,6 +1,6 @@
 type t = { recent : Check.t list; up : int; total : int }
 
-let capacity = 40
+let capacity = 75
 let empty = { recent = []; up = 0; total = 0 }
 
 let add check t =
