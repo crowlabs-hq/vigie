@@ -26,17 +26,30 @@ make vigie.hvt
 
 ## Run
 
-Configure the network. This only needs to be done once, or if the host machine reboots, since the interface and the firewall rules aren't permanent
+### Configuration
+
+Configure the network. Run this again after each reboot of the host, since the
+interface and the firewall rules aren't permanent:
 
 ```sh
 # Inside 'vigie' directory
-sudo ./conf/net-conf.sh
+sudo ./scripts/net-conf.sh
 ```
+
+This [net-conf.sh](./scripts/net-conf.sh) script creates the `tap0` interface,
+lets the unikernel reach the Internet (routing, NAT and firewall rules) and
+forwards port 8090 of the host to the page. The page is then served at
+http://10.0.0.2/ from the host, and at `http://<host IP>:8090/` from other
+machines. If your host's network interface **isn't** named `eth0`, **change it in the script first**.
+
 
 Create the disk for persistence (history of each website):
 ```sh
 truncate -s 1M disk.img
 ```
+
+### Launch
+
 Launch the unikernel with solo5:
 
 ```sh
@@ -49,10 +62,14 @@ solo5-hvt --net:service=tap0 --block:history=disk.img vigie.hvt \
   --site forgejo=https://git.example.com
 ```
 
-`conf/net-conf.sh` creates the `tap0` interface, lets the unikernel reach the
-Internet (routing, NAT and firewall rules) and forwards port 8090 of the host to
-the page. The page is then served at http://10.0.0.2/ from the host, and at
-http://<host IP>:8090/ from other machines.
+Or use [deploy.sh](./scripts/deploy.sh) directly to run it in the background: first replace the
+`--site` options with your own services, then from the root of the project you can:
+
+```sh
+./scripts/deploy.sh
+# or
+./scripts/deploy.sh stop
+```
 
 The history is saved in `disk.img` after each check. To add or remove a website,
 restart the unikernel with other `--site` options and the same `disk.img`. The
