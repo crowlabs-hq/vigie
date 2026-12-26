@@ -70,3 +70,6 @@ history of a removed website is deleted.
 | `--timeout=SECONDS`    | 10       | Maximum duration of a check                 |
 | `--port=PORT`          | 80       | Port the page is served on                  |
 
+## License
+
+This project is licensed under the **Apache License 2.0**. See the [LICENSE](./LICENSE) file for details.
