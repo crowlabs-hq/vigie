@@ -1,0 +1,3 @@
+(library
+ (name vigie)
+ (libraries jsont jsont.bytesrw ptime tyxml uri))

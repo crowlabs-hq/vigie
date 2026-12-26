@@ -1,0 +1,42 @@
+(executable
+ (name main)
+ (link_flags
+  (:standard -cclib "-z solo5-abi=hvt"))
+ (libraries
+  vigie
+  bstr
+  ca-certs-nss
+  cmdliner
+  dns
+  h1
+  ipaddr
+  logs
+  mhttp-client
+  miou
+  mirage-crypto-rng-mkernel
+  mkernel
+  mnet
+  mnet-cli
+  mnet-dns
+  mnet-dns.cli
+  mnet-happy-eyeballs
+  vifu
+  x509)
+ (foreign_stubs
+  (language c)
+  (names manifest)))
+
+(rule
+ (targets manifest.c)
+ (deps manifest.json)
+ (enabled_if
+  (= %{context_name} "solo5"))
+ (action
+  (run solo5-elftool gen-manifest manifest.json manifest.c)))
+
+(rule
+ (targets manifest.c)
+ (enabled_if
+  (= %{context_name} "default"))
+ (action
+  (write-file manifest.c "")))

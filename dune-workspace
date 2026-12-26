@@ -1,0 +1,9 @@
+(lang dune 3.0)
+
+(context default)
+
+(context
+ (default
+  (name solo5)
+  (host default)
+  (toolchain solo5)))
