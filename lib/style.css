@@ -45,6 +45,17 @@ li {
   border-top: 1px solid;
 }
 
+/* line of the heading */
+li:first-child {
+  padding-top: 2.25rem;
+}
+
+/* site title */
+li a {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+}
+
 a {
   color: inherit;
   font-weight: bold;
