@@ -18,12 +18,20 @@ body {
 }
 
 h1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   margin: 0;
   font-size: 1.25rem;
 }
 
 h1 small {
   font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.interval {
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
@@ -96,6 +104,11 @@ p {
 @media (max-width: 40rem) {
   body {
     text-align: center;
+  }
+
+  h1 {
+    flex-direction: column;
+    align-items: center;
   }
 
   li {

@@ -5,22 +5,21 @@ let up_emj = "✅"
 let down_emj = "☹️"
 
 let to_mins_and_secs seconds =
-  let total = int_of_float seconds in
-  let mins = total / 60 in
-  let remainding_secs = total mod 60 in
+  let mins = seconds / 60 in
+  let remainding_secs = seconds mod 60 in
   (mins, remainding_secs)
 
 let age ~now at =
-  let seconds = Float.max 0. (Ptime.Span.to_float_s (Ptime.diff now at)) in
+  let seconds =
+    int_of_float (Float.max 0. (Ptime.Span.to_float_s (Ptime.diff now at)))
+  in
   let text =
-    if seconds >= 60. then
+    if seconds >= 60 then
       let mins, secs = to_mins_and_secs seconds in
       Printf.sprintf "%d min(s) %d s ago" mins secs
-    else Printf.sprintf "%d s ago" (int_of_float seconds)
+    else Printf.sprintf "%d s ago" seconds
   in
-  span
-    ~a:[ a_user_data "age" (string_of_int (int_of_float seconds)) ]
-    [ txt text ]
+  span ~a:[ a_user_data "age" (string_of_int seconds) ] [ txt text ]
 
 let state ~now history =
   match (History.last history, History.uptime history) with
@@ -61,18 +60,33 @@ type count = { total : int; up : int }
 let counts sites =
   { total = List.length sites; up = List.length (List.filter is_up sites) }
 
-let heading sites =
+let fmt_interval s =
+  let mins, secs = to_mins_and_secs s in
+  let text =
+    match (mins, secs) with
+    | 0, secs -> Printf.sprintf "%d s" secs
+    | mins, 0 -> Printf.sprintf "%d min" mins
+    | mins, secs -> Printf.sprintf "%d min %d s" mins secs
+  in
+  "Interval: " ^ text
+
+let heading ~interval sites =
   let { total; up } = counts sites in
+  let interval_txt = fmt_interval interval in
   let count_text = Printf.sprintf "%d/%d" up total in
   let count_class =
     if 2 * up > total then "up" else if 2 * up = total then "medium" else "down"
   in
   h1
     [
-      txt app_title;
-      small [ txt " | " ];
-      span ~a:[ a_class [ count_class ] ] [ txt count_text ];
-      small [ txt " sites up" ];
+      span
+        [
+          txt app_title;
+          small [ txt " | " ];
+          span ~a:[ a_class [ count_class ] ] [ txt count_text ];
+          small [ txt " sites up" ];
+        ];
+      span ~a:[ a_class [ "interval" ] ] [ txt interval_txt ];
     ]
 
 let signature =
@@ -112,4 +126,9 @@ let render ~now ~refresh sites =
          style [ txt [%blob "style.css"] ];
          script (Unsafe.data [%blob "age.js"]);
        ])
-    (body [ heading sites; ul (List.map (site ~now) sites); signature ])
+    (body
+       [
+         heading ~interval:refresh sites;
+         ul (List.map (site ~now) sites);
+         signature;
+       ])
