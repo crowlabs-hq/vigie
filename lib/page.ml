@@ -11,18 +11,23 @@ let to_mins_and_secs seconds =
   (mins, remainding_secs)
 
 let age ~now at =
-  let seconds = Ptime.Span.to_float_s (Ptime.diff now at) in
-  if seconds >= 60. then
-    let mins, secs = to_mins_and_secs seconds in
-    Printf.sprintf "%d min(s) %d s ago" mins secs
-  else Printf.sprintf "%.0f s ago" (Float.max 0. seconds)
+  let seconds = Float.max 0. (Ptime.Span.to_float_s (Ptime.diff now at)) in
+  let text =
+    if seconds >= 60. then
+      let mins, secs = to_mins_and_secs seconds in
+      Printf.sprintf "%d min(s) %d s ago" mins secs
+    else Printf.sprintf "%d s ago" (int_of_float seconds)
+  in
+  span
+    ~a:[ a_user_data "age" (string_of_int (int_of_float seconds)) ]
+    [ txt text ]
 
 let state ~now history =
   match (History.last history, History.uptime history) with
   | Some check, Some uptime -> (
       let age = age ~now check.at in
       let line status =
-        p [ status; txt (Printf.sprintf " - %.2f %% - %s" uptime age) ]
+        p [ status; txt (Printf.sprintf " - %.2f %% - " uptime); age ]
       in
       match check.outcome with
       | Up ->
@@ -105,5 +110,6 @@ let render ~now ~refresh sites =
            ~a:[ a_http_equiv "refresh"; a_content (string_of_int refresh) ]
            ();
          style [ txt [%blob "style.css"] ];
+         script (Unsafe.data [%blob "age.js"]);
        ])
     (body [ heading sites; ul (List.map (site ~now) sites); signature ])

@@ -3,4 +3,4 @@
  (libraries jsont jsont.bytesrw ptime tyxml uri)
  (preprocess
   (pps ppx_blob))
- (preprocessor_deps style.css))
+ (preprocessor_deps style.css age.js))
