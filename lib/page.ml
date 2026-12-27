@@ -10,22 +10,20 @@ let age ~now at =
 
 let state ~now history =
   match (History.last history, History.uptime history) with
-  | Some check, Some uptime ->
-      let details = Printf.sprintf "%.2f %% - %s" uptime (age ~now check.at) in
-      let attributes, status =
-        match check.outcome with
-        | Up ->
-            ( [],
-              [ txt (Printf.sprintf "%s Up - %d ms" up_emj check.latency_ms) ]
-            )
-        | Down reason ->
-            ( [ a_class [ "down" ] ],
-              [
-                txt (down_emj ^ " Down | ");
-                span ~a:[ a_class [ "semibold" ] ] [ txt reason ];
-              ] )
+  | Some check, Some uptime -> (
+      let age = age ~now check.at in
+      let line status =
+        p [ status; txt (Printf.sprintf " - %.2f %% - %s" uptime age) ]
       in
-      p [ span ~a:attributes status; txt (" - " ^ details) ]
+      match check.outcome with
+      | Up ->
+          line (txt (Printf.sprintf "%s Up - %d ms" up_emj check.latency_ms))
+      | Down reason ->
+          div
+            [
+              line (span ~a:[ a_class [ "down" ] ] [ txt (down_emj ^ " Down") ]);
+              p ~a:[ a_class [ "down"; "reason" ] ] [ txt reason ];
+            ])
   | _ -> p [ txt "Waiting for the first check" ]
 
 let bar check =
@@ -33,14 +31,13 @@ let bar check =
   span ~a:[ a_class [ color_class ] ] [ txt "▮" ]
 
 let site ~now ((target : Target.t), history) =
-  li
-    [
-      a ~a:[ a_href target.url ] [ txt target.name ];
-      state ~now history;
-      p
-        ~a:[ a_class [ "bars" ]; a_aria "hidden" [ "true" ] ]
-        (List.rev_map bar (History.recent history));
-    ]
+  let site_title = a ~a:[ a_href target.url ] [ txt target.name ] in
+  let bars =
+    p
+      ~a:[ a_class [ "bars" ]; a_aria "hidden" [ "true" ] ]
+      (List.rev_map bar (History.recent history))
+  in
+  li [ site_title; state ~now history; bars ]
 
 let is_up (_, history) =
   Option.fold ~none:false ~some:Check.is_up (History.last history)

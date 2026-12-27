@@ -47,8 +47,8 @@ p {
   overflow-wrap: anywhere;
 }
 
-.semibold {
-  font-weight: 600;
+.reason {
+  font-size: 0.9rem;
 }
 
 .bars {
