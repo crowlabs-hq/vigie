@@ -4,9 +4,18 @@ let app_title = "vigie"
 let up_emj = "✅"
 let down_emj = "☹️"
 
+let to_mins_and_secs seconds =
+  let total = int_of_float seconds in
+  let mins = total / 60 in
+  let remainding_secs = total mod 60 in
+  (mins, remainding_secs)
+
 let age ~now at =
   let seconds = Ptime.Span.to_float_s (Ptime.diff now at) in
-  Printf.sprintf "%.0f s ago" (Float.max 0. seconds)
+  if seconds >= 60. then
+    let mins, secs = to_mins_and_secs seconds in
+    Printf.sprintf "%d min(s) %d s ago" mins secs
+  else Printf.sprintf "%.0f s ago" (Float.max 0. seconds)
 
 let state ~now history =
   match (History.last history, History.uptime history) with
